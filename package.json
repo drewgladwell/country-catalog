@@ -1,0 +1,27 @@
+{
+  "name": "extra_credit",
+  "version": "1.0.0",
+  "description": "",
+  "license": "ISC",
+  "author": "Drew Gladwell",
+  "type": "commonjs",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js"
+  },
+  "dependencies": {
+    "bcrypt": "^6.0.0",
+    "connect-pg-simple": "^10.0.0",
+    "ejs": "^7.0.2",
+    "express": "^5.3.0",
+    "express-session": "^1.19.0",
+    "knex": "^3.3.0",
+    "pg": "^8.23.1"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "allowScripts": {
+    "bcrypt@6.0.0": true
+  }
+}

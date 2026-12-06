@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Country Catalog</title>
+    <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+    <main class="landing">
+        <img src="/images/flags.jpeg" alt="National flags from around the world">
+        <section class="landing-content">
+            <h1>Country Catalog</h1>
+            <% if (loggedIn) { %>
+                <a class="button" href="/countries">Maintain records</a>
+                <%- include('logout') %>
+            <% } else { %>
+                <% if (error) { %><p class="error" role="alert"><%= error %></p><% } %>
+                <form action="/login" method="post" class="fields">
+                    <input type="hidden" name="csrfToken" value="<%= csrfToken %>">
+                    <label for="username">Username</label>
+                    <input id="username" name="username" autocomplete="username" maxlength="200" value="<%= username %>" required>
+                    <label for="password">Password</label>
+                    <input id="password" type="password" name="password" autocomplete="current-password" required>
+                    <button type="submit">Sign in</button>
+                </form>
+            <% } %>
+        </section>
+    </main>
+</body>
+</html>

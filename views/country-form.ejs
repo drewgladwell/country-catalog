@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title><%= title %> | Country Catalog</title>
+    <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+    <main class="page form-page">
+        <header class="page-header">
+            <h1><%= title %></h1>
+            <%- include('logout') %>
+        </header>
+        <% if (errors.length) { %>
+            <ul class="error" role="alert">
+                <% errors.forEach(error => { %><li><%= error %></li><% }); %>
+            </ul>
+        <% } %>
+        <form method="post" action="<%= action %>" class="fields">
+            <input type="hidden" name="csrfToken" value="<%= csrfToken %>">
+            <label for="country_name">Country name</label>
+            <input id="country_name" name="country_name" value="<%= country.country_name %>" maxlength="30" required>
+            <label for="popular_site">Popular site</label>
+            <input id="popular_site" name="popular_site" value="<%= country.popular_site %>" maxlength="50" required>
+            <label for="capital">Capital</label>
+            <input id="capital" name="capital" value="<%= country.capital %>" maxlength="30" required>
+            <label for="population">Population</label>
+            <input id="population" name="population" type="text" inputmode="numeric" pattern="[0-9]+" value="<%= country.population %>" required>
+            <label for="visited">Visited</label>
+            <select id="visited" name="visited">
+                <option value="">Unspecified</option>
+                <option value="Y" <% if (country.visited === 'Y') { %>selected<% } %>>Y</option>
+                <option value="N" <% if (country.visited === 'N') { %>selected<% } %>>N</option>
+            </select>
+            <div class="actions">
+                <button type="submit">Save country</button>
+                <a href="/countries">Cancel</a>
+            </div>
+        </form>
+    </main>
+</body>
+</html>
