@@ -1,5 +1,7 @@
 # Country Catalog
 
+Country Manager Extra credit
+
 ## Run locally
 
 Create an empty PostgreSQL database named `country`. Copy `.env.example` to
